@@ -1,0 +1,45 @@
+{
+  "name": "billflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BillFlow multi-tenant SaaS subscription billing platform.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "corepack pnpm --filter @billflow/shared build && corepack pnpm --filter @billflow/backend build && corepack pnpm --filter @billflow/frontend build",
+    "clean": "corepack pnpm --filter @billflow/shared clean && corepack pnpm --filter @billflow/backend clean && corepack pnpm --filter @billflow/frontend clean",
+    "dev": "corepack pnpm --parallel --filter @billflow/backend --filter @billflow/frontend dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "corepack pnpm --filter @billflow/shared lint && corepack pnpm --filter @billflow/backend lint && corepack pnpm --filter @billflow/frontend lint",
+    "lint:fix": "corepack pnpm --filter @billflow/shared lint:fix && corepack pnpm --filter @billflow/backend lint:fix && corepack pnpm --filter @billflow/frontend lint:fix",
+    "prepare": "husky",
+    "typecheck": "corepack pnpm --filter @billflow/shared typecheck && corepack pnpm --filter @billflow/backend typecheck && corepack pnpm --filter @billflow/frontend typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.31.0",
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "eslint": "^9.31.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2",
+    "prettier": "^3.6.2",
+    "typescript-eslint": "^8.37.0",
+    "typescript": "^5.8.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,json,md,css,yml,yaml}": [
+      "prettier --write"
+    ],
+    "apps/**/*.{ts,tsx}": [
+      "eslint --fix"
+    ],
+    "packages/**/*.{ts,tsx}": [
+      "eslint --fix"
+    ]
+  }
+}

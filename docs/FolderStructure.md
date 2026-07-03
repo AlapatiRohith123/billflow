@@ -1,0 +1,49 @@
+# Folder Structure
+
+```text
+billflow/
+  apps/
+    frontend/
+      src/
+        app/
+        components/
+        features/
+        hooks/
+        lib/
+        providers/
+        services/
+        store/
+        styles/
+        types/
+        utils/
+    backend/
+      src/
+        config/
+        controllers/
+        database/
+          extensions/
+        emails/
+        jobs/
+        logger/
+        middlewares/
+        repositories/
+        routes/
+        schemas/
+        services/
+        storage/
+        types/
+        utils/
+        validators/
+        tests/
+      prisma/
+        migrations/
+        seed/
+  packages/
+    shared/
+  configs/
+  docker/
+  docs/
+  scripts/
+```
+
+The apps are independently deployable. Shared code must remain runtime-agnostic and should not import Next.js, Express, Prisma, or infrastructure-specific modules.
