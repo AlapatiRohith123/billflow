@@ -1,9 +1,19 @@
 import { z } from "zod";
 
-import { currencySchema, decimalInputSchema, uuidSchema } from "@/schemas/database/common.schema.js";
+import {
+  currencySchema,
+  decimalInputSchema,
+  uuidSchema,
+} from "#src/schemas/database/common.schema.js";
 
 export const paymentGatewaySchema = z.enum(["STRIPE", "PAYPAL", "RAZORPAY", "MANUAL"]);
-export const paymentStatusSchema = z.enum(["PENDING", "SUCCEEDED", "FAILED", "REFUNDED", "CANCELLED"]);
+export const paymentStatusSchema = z.enum([
+  "PENDING",
+  "SUCCEEDED",
+  "FAILED",
+  "REFUNDED",
+  "CANCELLED",
+]);
 
 export const createPaymentSchema = z.object({
   amount: decimalInputSchema,

@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   reactStrictMode: true,
-  transpilePackages: ["@billflow/shared"],
+  transpilePackages: ["@billflow/shared", "recharts"],
   typedRoutes: true,
 };
 

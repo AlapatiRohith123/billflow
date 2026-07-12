@@ -1,7 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import dynamic from "next/dynamic";
+
+const BillingChart = dynamic(() => import("./billing-chart").then((m) => m.BillingChart), {
+  ssr: false,
+});
 
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/state";
 import { api } from "@/services/api";
@@ -32,17 +36,12 @@ export function DashboardView() {
       <section className="rounded-lg border bg-white p-5 dark:bg-slate-900">
         <h2 className="mb-4 text-sm font-semibold">Billing activity</h2>
         <div className="h-72">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData}>
-              <XAxis dataKey="label" />
-              <YAxis />
-              <Tooltip />
-              <Bar dataKey="value" fill="#2563eb" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+          <BillingChart data={chartData} />
         </div>
       </section>
-      {Number(data.invoiceCount ?? 0) === 0 ? <EmptyState label="No invoices have been generated yet." /> : null}
+      {Number(data.invoiceCount ?? 0) === 0 ? (
+        <EmptyState label="No invoices have been generated yet." />
+      ) : null}
     </div>
   );
 }

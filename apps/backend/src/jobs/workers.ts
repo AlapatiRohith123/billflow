@@ -1,8 +1,8 @@
 import { Worker } from "bullmq";
 
-import { env } from "@/config/environment.js";
-import { prismaService } from "@/database/prisma.js";
-import { logger } from "@/logger/logger.js";
+import { env } from "#src/config/environment.js";
+import { prismaService } from "#src/database/prisma.js";
+import { logger } from "#src/logger/logger.js";
 
 const redisUrl = new URL(env.REDIS_URL);
 

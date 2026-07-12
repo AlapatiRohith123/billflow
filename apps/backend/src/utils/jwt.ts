@@ -1,7 +1,7 @@
 import jwt, { type SignOptions } from "jsonwebtoken";
 
-import { env } from "@/config/environment.js";
-import type { AuthenticatedPrincipal } from "@/types/auth.js";
+import { env } from "#src/config/environment.js";
+import type { AuthenticatedPrincipal } from "#src/types/auth.js";
 
 export type AccessTokenPayload = AuthenticatedPrincipal & {
   type: "access";

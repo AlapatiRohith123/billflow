@@ -1,12 +1,11 @@
-import { env } from "@/config/environment.js";
-import { prismaService } from "@/database/prisma.js";
-import { AuditService } from "@/services/audit.service.js";
-import { ApiError } from "@/utils/api-error.js";
-import { createOpaqueToken, hashPassword, hashToken, verifyPassword } from "@/utils/crypto.js";
-import { signAccessToken, signRefreshToken, verifyRefreshToken } from "@/utils/jwt.js";
+import { env } from "#src/config/environment.js";
+import { prismaService } from "#src/database/prisma.js";
+import { AuditService } from "#src/services/audit.service.js";
+import { ApiError } from "#src/utils/api-error.js";
+import { createOpaqueToken, hashPassword, hashToken, verifyPassword } from "#src/utils/crypto.js";
+import { signAccessToken, signRefreshToken, verifyRefreshToken } from "#src/utils/jwt.js";
 
-const addDays = (date: Date, days: number) =>
-  new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
+const addDays = (date: Date, days: number) => new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
 
 type RequestMetadata = {
   ipAddress?: string;
@@ -86,11 +85,20 @@ export class AuthService {
     };
   }
 
-  public async login(input: { email: string; password: string; tenantSlug: string }, metadata: RequestMetadata) {
-    const tenant = await prismaService.connection.tenant.findUnique({ where: { slug: input.tenantSlug } });
+  public async login(
+    input: { email: string; password: string; tenantSlug: string },
+    metadata: RequestMetadata,
+  ) {
+    const tenant = await prismaService.connection.tenant.findUnique({
+      where: { slug: input.tenantSlug },
+    });
 
     if (!tenant || tenant.deletedAt || tenant.status !== "ACTIVE") {
-      throw new ApiError({ code: "INVALID_LOGIN", message: "Invalid email or password.", statusCode: 401 });
+      throw new ApiError({
+        code: "INVALID_LOGIN",
+        message: "Invalid email or password.",
+        statusCode: 401,
+      });
     }
 
     const user = await prismaService.connection.user.findUnique({
@@ -99,7 +107,11 @@ export class AuthService {
     });
 
     if (!user || user.deletedAt || !(await verifyPassword(input.password, user.passwordHash))) {
-      throw new ApiError({ code: "INVALID_LOGIN", message: "Invalid email or password.", statusCode: 401 });
+      throw new ApiError({
+        code: "INVALID_LOGIN",
+        message: "Invalid email or password.",
+        statusCode: 401,
+      });
     }
 
     await prismaService.connection.user.update({
@@ -130,7 +142,11 @@ export class AuthService {
     });
 
     if (!token || token.revokedAt || token.expiresAt < new Date()) {
-      throw new ApiError({ code: "INVALID_REFRESH_TOKEN", message: "Refresh token is invalid.", statusCode: 401 });
+      throw new ApiError({
+        code: "INVALID_REFRESH_TOKEN",
+        message: "Refresh token is invalid.",
+        statusCode: 401,
+      });
     }
 
     return this.issueTokens(payload.userId, payload.tenantId);
@@ -174,10 +190,16 @@ export class AuthService {
 
   public async resetPassword(input: { password: string; token: string }) {
     const tokenHash = hashToken(input.token);
-    const resetToken = await prismaService.connection.passwordResetToken.findUnique({ where: { tokenHash } });
+    const resetToken = await prismaService.connection.passwordResetToken.findUnique({
+      where: { tokenHash },
+    });
 
     if (!resetToken || resetToken.usedAt || resetToken.expiresAt < new Date()) {
-      throw new ApiError({ code: "INVALID_RESET_TOKEN", message: "Password reset token is invalid.", statusCode: 400 });
+      throw new ApiError({
+        code: "INVALID_RESET_TOKEN",
+        message: "Password reset token is invalid.",
+        statusCode: 400,
+      });
     }
 
     await prismaService.connection.$transaction([

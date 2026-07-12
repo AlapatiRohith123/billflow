@@ -1,7 +1,7 @@
-import { prismaService } from "@/database/prisma.js";
+import { prismaService } from "#src/database/prisma.js";
 
 const toJsonValue = (value: unknown) =>
-  value === undefined ? undefined : JSON.parse(JSON.stringify(value)) as object;
+  value === undefined ? undefined : (JSON.parse(JSON.stringify(value)) as object);
 
 type AuditLogInput = {
   action: string;

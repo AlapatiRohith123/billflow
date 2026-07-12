@@ -1,9 +1,9 @@
 import { Prisma } from "@prisma/client";
 
-import { prismaService } from "@/database/prisma.js";
-import { AuditService } from "@/services/audit.service.js";
-import { ApiError } from "@/utils/api-error.js";
-import { createOpaqueToken, hashPassword, hashToken } from "@/utils/crypto.js";
+import { prismaService } from "#src/database/prisma.js";
+import { AuditService } from "#src/services/audit.service.js";
+import { ApiError } from "#src/utils/api-error.js";
+import { createOpaqueToken, hashPassword, hashToken } from "#src/utils/crypto.js";
 
 const toDecimal = (value: string | number) => new Prisma.Decimal(value);
 
@@ -17,7 +17,11 @@ export class PlatformService {
     });
   }
 
-  public async updateOrganization(tenantId: string, actorId: string, data: Record<string, unknown>) {
+  public async updateOrganization(
+    tenantId: string,
+    actorId: string,
+    data: Record<string, unknown>,
+  ) {
     const previous = await this.getOrganization(tenantId);
     const updated = await prismaService.connection.tenant.update({
       data,
@@ -48,9 +52,16 @@ export class PlatformService {
   public async inviteUser(
     tenantId: string,
     actorId: string,
-    input: { email: string; firstName: string; lastName: string; role: "ADMIN" | "BILLING_MANAGER" | "MEMBER" | "VIEWER" },
+    input: {
+      email: string;
+      firstName: string;
+      lastName: string;
+      role: "ADMIN" | "BILLING_MANAGER" | "MEMBER" | "VIEWER";
+    },
   ) {
-    const role = await prismaService.connection.role.findUniqueOrThrow({ where: { key: input.role } });
+    const role = await prismaService.connection.role.findUniqueOrThrow({
+      where: { key: input.role },
+    });
     const temporaryPassword = createOpaqueToken();
     const inviteToken = createOpaqueToken();
     const user = await prismaService.connection.user.create({
@@ -86,7 +97,12 @@ export class PlatformService {
     return { inviteToken, temporaryPassword, user };
   }
 
-  public async updateUser(tenantId: string, actorId: string, userId: string, input: Record<string, unknown>) {
+  public async updateUser(
+    tenantId: string,
+    actorId: string,
+    userId: string,
+    input: Record<string, unknown>,
+  ) {
     const { role, ...userData } = input;
     const updated = await prismaService.connection.$transaction(async (transaction) => {
       const user = await transaction.user.update({
@@ -95,7 +111,9 @@ export class PlatformService {
       });
 
       if (role) {
-        const nextRole = await transaction.role.findUniqueOrThrow({ where: { key: role as never } });
+        const nextRole = await transaction.role.findUniqueOrThrow({
+          where: { key: role as never },
+        });
         await transaction.userRole.deleteMany({ where: { tenantId, userId } });
         await transaction.userRole.create({ data: { roleId: nextRole.id, tenantId, userId } });
       }
@@ -145,7 +163,11 @@ export class PlatformService {
     });
   }
 
-  public async subscribe(tenantId: string, actorId: string, input: { billingCycle: "MONTHLY" | "YEARLY"; planId: string }) {
+  public async subscribe(
+    tenantId: string,
+    actorId: string,
+    input: { billingCycle: "MONTHLY" | "YEARLY"; planId: string },
+  ) {
     const existing = await this.getActiveSubscription(tenantId);
 
     if (existing) {
@@ -238,11 +260,18 @@ export class PlatformService {
     tenantId: string,
     input: {
       dueDate: Date;
-      items: Array<{ description: string; quantity: number; tax: string | number; unitPrice: string | number }>;
+      items: Array<{
+        description: string;
+        quantity: number;
+        tax: string | number;
+        unitPrice: string | number;
+      }>;
       subscriptionId?: string;
     },
   ) {
-    const tenant = await prismaService.connection.tenant.findUniqueOrThrow({ where: { id: tenantId } });
+    const tenant = await prismaService.connection.tenant.findUniqueOrThrow({
+      where: { id: tenantId },
+    });
     const totals = input.items.map((item) => {
       const unitPrice = toDecimal(item.unitPrice);
       const tax = toDecimal(item.tax);
@@ -283,7 +312,12 @@ export class PlatformService {
 
   public async recordPayment(
     tenantId: string,
-    input: { amount: string | number; gateway: "STRIPE" | "PAYPAL" | "RAZORPAY" | "MANUAL"; gatewayTransactionId?: string; invoiceId: string },
+    input: {
+      amount: string | number;
+      gateway: "STRIPE" | "PAYPAL" | "RAZORPAY" | "MANUAL";
+      gatewayTransactionId?: string;
+      invoiceId: string;
+    },
   ) {
     const invoice = await prismaService.connection.invoice.findUniqueOrThrow({
       where: { id: input.invoiceId, tenantId },

@@ -2,7 +2,7 @@ import type {
   PaginatedResult,
   PaginationInput,
   RepositoryDelegate,
-} from "@/repositories/types/repository.types.js";
+} from "#src/repositories/types/repository.types.js";
 
 type EntityWithId = {
   id: string;

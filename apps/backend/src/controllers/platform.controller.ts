@@ -1,8 +1,8 @@
 import type { RequestHandler } from "express";
 
-import { PlatformService } from "@/services/platform.service.js";
-import { ApiError } from "@/utils/api-error.js";
-import { sendSuccess } from "@/utils/response.js";
+import { PlatformService } from "#src/services/platform.service.js";
+import { ApiError } from "#src/utils/api-error.js";
+import { sendSuccess } from "#src/utils/response.js";
 
 const getIdParam = (request: Parameters<RequestHandler>[0]) => {
   const id = request.params.id;
@@ -42,7 +42,9 @@ export class PlatformController {
   public getOrganization: RequestHandler = async (request, response) => {
     const principal = requirePrincipal(request);
 
-    sendSuccess(response, 200, { data: await this.platformService.getOrganization(principal.tenantId) });
+    sendSuccess(response, 200, {
+      data: await this.platformService.getOrganization(principal.tenantId),
+    });
   };
 
   public updateOrganization: RequestHandler = async (request, response) => {
@@ -92,7 +94,11 @@ export class PlatformController {
     const principal = requirePrincipal(request);
 
     sendSuccess(response, 200, {
-      data: await this.platformService.removeUser(principal.tenantId, principal.userId, getIdParam(request)),
+      data: await this.platformService.removeUser(
+        principal.tenantId,
+        principal.userId,
+        getIdParam(request),
+      ),
     });
   };
 
@@ -152,7 +158,9 @@ export class PlatformController {
   public listInvoices: RequestHandler = async (request, response) => {
     const principal = requirePrincipal(request);
 
-    sendSuccess(response, 200, { data: await this.platformService.listInvoices(principal.tenantId) });
+    sendSuccess(response, 200, {
+      data: await this.platformService.listInvoices(principal.tenantId),
+    });
   };
 
   public getInvoice: RequestHandler = async (request, response) => {
@@ -177,7 +185,9 @@ export class PlatformController {
   public listPayments: RequestHandler = async (request, response) => {
     const principal = requirePrincipal(request);
 
-    sendSuccess(response, 200, { data: await this.platformService.listPayments(principal.tenantId) });
+    sendSuccess(response, 200, {
+      data: await this.platformService.listPayments(principal.tenantId),
+    });
   };
 
   public recordPayment: RequestHandler = async (request, response) => {
@@ -203,13 +213,18 @@ export class PlatformController {
     const principal = requirePrincipal(request);
 
     sendSuccess(response, 200, {
-      data: await this.platformService.markNotificationRead(principal.tenantId, getIdParam(request)),
+      data: await this.platformService.markNotificationRead(
+        principal.tenantId,
+        getIdParam(request),
+      ),
     });
   };
 
   public listAuditLogs: RequestHandler = async (request, response) => {
     const principal = requirePrincipal(request);
 
-    sendSuccess(response, 200, { data: await this.platformService.listAuditLogs(principal.tenantId) });
+    sendSuccess(response, 200, {
+      data: await this.platformService.listAuditLogs(principal.tenantId),
+    });
   };
 }

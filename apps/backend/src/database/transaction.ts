@@ -1,6 +1,6 @@
 import type { Prisma } from "@prisma/client";
 
-import { prismaService } from "@/database/prisma.js";
+import { prismaService } from "#src/database/prisma.js";
 
 export type PrismaTransactionClient = Prisma.TransactionClient;
 

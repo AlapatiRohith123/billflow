@@ -1,10 +1,10 @@
 import { RoleKey } from "@prisma/client";
 import { Router, type Router as ExpressRouter } from "express";
 
-import { PlatformController } from "@/controllers/platform.controller.js";
-import { authenticate } from "@/middlewares/authentication.js";
-import { authorize } from "@/middlewares/authorization.js";
-import { requireTenantContext } from "@/middlewares/tenant-context.js";
+import { PlatformController } from "#src/controllers/platform.controller.js";
+import { authenticate } from "#src/middlewares/authentication.js";
+import { authorize } from "#src/middlewares/authorization.js";
+import { requireTenantContext } from "#src/middlewares/tenant-context.js";
 import {
   changeSubscriptionRequestSchema,
   generateInvoiceRequestSchema,
@@ -14,9 +14,9 @@ import {
   subscribeRequestSchema,
   updateOrganizationRequestSchema,
   updateUserRequestSchema,
-} from "@/schemas/app.schema.js";
-import { asyncHandler } from "@/utils/async-handler.js";
-import { validateRequest } from "@/validators/request-validator.js";
+} from "#src/schemas/app.schema.js";
+import { asyncHandler } from "#src/utils/async-handler.js";
+import { validateRequest } from "#src/validators/request-validator.js";
 
 export function createPlatformRouter(): ExpressRouter {
   const router = Router();

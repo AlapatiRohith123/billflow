@@ -4,12 +4,12 @@ import express, { type Express } from "express";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 
-import { corsOptions, rateLimitOptions } from "@/config/http.js";
-import { globalErrorHandler } from "@/middlewares/error-handler.js";
-import { notFoundHandler } from "@/middlewares/not-found.js";
-import { requestContext } from "@/middlewares/request-context.js";
-import { requestLogger } from "@/middlewares/request-logger.js";
-import { createApiRouter } from "@/routes/index.js";
+import { corsOptions, rateLimitOptions } from "#src/config/http.js";
+import { globalErrorHandler } from "#src/middlewares/error-handler.js";
+import { notFoundHandler } from "#src/middlewares/not-found.js";
+import { requestContext } from "#src/middlewares/request-context.js";
+import { requestLogger } from "#src/middlewares/request-logger.js";
+import { createApiRouter } from "#src/routes/index.js";
 
 export class App {
   public readonly server: Express;

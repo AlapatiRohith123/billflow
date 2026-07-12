@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { decimalInputSchema, metadataSchema } from "@/schemas/database/common.schema.js";
+import { decimalInputSchema, metadataSchema } from "#src/schemas/database/common.schema.js";
 
 export const planStatusSchema = z.enum(["ACTIVE", "ARCHIVED", "DRAFT"]);
 

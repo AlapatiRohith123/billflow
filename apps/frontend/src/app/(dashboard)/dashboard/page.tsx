@@ -1,5 +1,11 @@
+"use client";
+import dynamic from "next/dynamic";
 import { PageHeader } from "@/components/ui/page-header";
-import { DashboardView } from "@/features/dashboard/dashboard-view";
+
+const DashboardView = dynamic(
+  () => import("@/features/dashboard/dashboard-view").then((m) => m.DashboardView),
+  { ssr: false },
+);
 
 export default function DashboardPage() {
   return (

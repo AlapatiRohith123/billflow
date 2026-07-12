@@ -1,6 +1,11 @@
 import { z } from "zod";
 
-import { currencySchema, decimalInputSchema, emailSchema, uuidSchema } from "@/schemas/database/common.schema.js";
+import {
+  currencySchema,
+  decimalInputSchema,
+  emailSchema,
+  uuidSchema,
+} from "#src/schemas/database/common.schema.js";
 
 export const idParamsSchema = z.object({ id: uuidSchema });
 

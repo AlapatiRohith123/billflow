@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 
-import { AuthService } from "@/services/auth.service.js";
-import { sendSuccess } from "@/utils/response.js";
+import { AuthService } from "#src/services/auth.service.js";
+import { sendSuccess } from "#src/utils/response.js";
 
 type RegisterBody = Parameters<AuthService["registerOrganization"]>[0];
 type LoginBody = Parameters<AuthService["login"]>[0];

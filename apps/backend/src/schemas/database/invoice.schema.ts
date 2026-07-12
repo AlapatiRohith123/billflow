@@ -1,8 +1,19 @@
 import { z } from "zod";
 
-import { currencySchema, decimalInputSchema, uuidSchema } from "@/schemas/database/common.schema.js";
+import {
+  currencySchema,
+  decimalInputSchema,
+  uuidSchema,
+} from "#src/schemas/database/common.schema.js";
 
-export const invoiceStatusSchema = z.enum(["DRAFT", "OPEN", "PAID", "VOID", "OVERDUE", "UNCOLLECTIBLE"]);
+export const invoiceStatusSchema = z.enum([
+  "DRAFT",
+  "OPEN",
+  "PAID",
+  "VOID",
+  "OVERDUE",
+  "UNCOLLECTIBLE",
+]);
 
 export const invoiceItemSchema = z.object({
   description: z.string().min(1).max(500),

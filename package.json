@@ -41,5 +41,10 @@
     "packages/**/*.{ts,tsx}": [
       "eslint --fix"
     ]
+  },
+  "pnpm": {
+    "overrides": {
+      "react-is": "19.2.7"
+    }
   }
 }

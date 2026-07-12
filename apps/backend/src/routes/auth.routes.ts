@@ -1,6 +1,6 @@
 import { Router, type Router as ExpressRouter } from "express";
 
-import { AuthController } from "@/controllers/auth.controller.js";
+import { AuthController } from "#src/controllers/auth.controller.js";
 import {
   forgotPasswordSchema,
   loginSchema,
@@ -8,9 +8,9 @@ import {
   registerOrganizationSchema,
   resetPasswordSchema,
   verifyEmailSchema,
-} from "@/schemas/auth.schema.js";
-import { asyncHandler } from "@/utils/async-handler.js";
-import { validateRequest } from "@/validators/request-validator.js";
+} from "#src/schemas/auth.schema.js";
+import { asyncHandler } from "#src/utils/async-handler.js";
+import { validateRequest } from "#src/validators/request-validator.js";
 
 export function createAuthRouter(): ExpressRouter {
   const router = Router();

@@ -1,4 +1,4 @@
-import { redisConnectionManager } from "@/database/redis.js";
+import { redisConnectionManager } from "#src/database/redis.js";
 
 export class CacheService {
   public async get<TValue>(key: string): Promise<TValue | null> {

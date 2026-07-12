@@ -1,7 +1,7 @@
 import type { RoleKey } from "@prisma/client";
 import type { RequestHandler } from "express";
 
-import { ApiError } from "@/utils/api-error.js";
+import { ApiError } from "#src/utils/api-error.js";
 
 export function authorize(roles: RoleKey[]): RequestHandler {
   return (request, _response, next) => {

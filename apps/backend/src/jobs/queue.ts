@@ -1,6 +1,6 @@
 import { Queue } from "bullmq";
 
-import { env } from "@/config/environment.js";
+import { env } from "#src/config/environment.js";
 
 const redisUrl = new URL(env.REDIS_URL);
 

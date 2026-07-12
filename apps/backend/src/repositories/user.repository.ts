@@ -1,8 +1,8 @@
 import type { Prisma, User } from "@prisma/client";
 
-import { prismaService } from "@/database/prisma.js";
-import { BaseRepository } from "@/repositories/base.repository.js";
-import type { RepositoryDelegate } from "@/repositories/types/repository.types.js";
+import { prismaService } from "#src/database/prisma.js";
+import { BaseRepository } from "#src/repositories/base.repository.js";
+import type { RepositoryDelegate } from "#src/repositories/types/repository.types.js";
 
 export class UserRepository extends BaseRepository<
   User,

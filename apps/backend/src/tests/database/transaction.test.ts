@@ -4,7 +4,7 @@ const transactionMock = vi.fn(async (handler: (client: { marker: string }) => Pr
   handler({ marker: "transaction-client" }),
 );
 
-vi.mock("@/database/prisma.js", () => ({
+vi.mock("#src/database/prisma.js", () => ({
   prismaService: {
     connection: {
       $transaction: transactionMock,
@@ -14,7 +14,7 @@ vi.mock("@/database/prisma.js", () => ({
 
 describe("runInTransaction", () => {
   it("delegates work to Prisma transaction client", async () => {
-    const { runInTransaction } = await import("@/database/transaction.js");
+    const { runInTransaction } = await import("#src/database/transaction.js");
 
     const result = await runInTransaction((client) =>
       Promise.resolve("marker" in client ? String(client.marker) : "missing"),

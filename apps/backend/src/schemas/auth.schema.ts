@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { emailSchema, slugSchema } from "@/schemas/database/common.schema.js";
+import { emailSchema, slugSchema } from "#src/schemas/database/common.schema.js";
 
 export const registerOrganizationSchema = {
   body: z.object({

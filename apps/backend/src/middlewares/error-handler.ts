@@ -1,10 +1,10 @@
 import type { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
 
-import { env } from "@/config/environment.js";
-import { logger } from "@/logger/logger.js";
-import { ApiError } from "@/utils/api-error.js";
-import { sendFailure } from "@/utils/response.js";
+import { env } from "#src/config/environment.js";
+import { logger } from "#src/logger/logger.js";
+import { ApiError } from "#src/utils/api-error.js";
+import { sendFailure } from "#src/utils/response.js";
 
 export const globalErrorHandler: ErrorRequestHandler = (error, _request, response, _next) => {
   void _next;

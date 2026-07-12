@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { emailSchema, uuidSchema } from "@/schemas/database/common.schema.js";
+import { emailSchema, uuidSchema } from "#src/schemas/database/common.schema.js";
 
 export const invitationStatusSchema = z.enum(["PENDING", "ACCEPTED", "EXPIRED", "REVOKED"]);
 

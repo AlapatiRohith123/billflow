@@ -1,11 +1,11 @@
 import { createServer } from "node:http";
 
-import { env } from "@/config/environment.js";
-import { prismaService } from "@/database/prisma.js";
-import { redisConnectionManager } from "@/database/redis.js";
-import { logger } from "@/logger/logger.js";
-import { App } from "@/app.js";
-import "@/jobs/workers.js";
+import { env } from "#src/config/environment.js";
+import { prismaService } from "#src/database/prisma.js";
+import { redisConnectionManager } from "#src/database/redis.js";
+import { logger } from "#src/logger/logger.js";
+import { App } from "#src/app.js";
+import "#src/jobs/workers.js";
 
 const app = new App();
 const server = createServer(app.server);

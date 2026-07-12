@@ -1,7 +1,7 @@
 import { Redis } from "ioredis";
 
-import { env } from "@/config/environment.js";
-import { logger } from "@/logger/logger.js";
+import { env } from "#src/config/environment.js";
+import { logger } from "#src/logger/logger.js";
 
 class RedisConnectionManager {
   private client?: Redis;

@@ -1,6 +1,6 @@
 import { toIsoTimestamp, type HealthStatus } from "@billflow/shared";
 
-import { env } from "@/config/environment.js";
+import { env } from "#src/config/environment.js";
 
 export class HealthService {
   public getStatus(): HealthStatus {

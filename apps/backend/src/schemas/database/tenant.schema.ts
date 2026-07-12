@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { currencySchema, emailSchema, slugSchema } from "@/schemas/database/common.schema.js";
+import { currencySchema, emailSchema, slugSchema } from "#src/schemas/database/common.schema.js";
 
 export const tenantStatusSchema = z.enum(["ACTIVE", "SUSPENDED", "PENDING", "CANCELLED"]);
 

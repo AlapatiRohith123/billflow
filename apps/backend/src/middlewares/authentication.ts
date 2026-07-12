@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 
-import { ApiError } from "@/utils/api-error.js";
-import { verifyAccessToken } from "@/utils/jwt.js";
+import { ApiError } from "#src/utils/api-error.js";
+import { verifyAccessToken } from "#src/utils/jwt.js";
 
 export const authenticate: RequestHandler = (request, _response, next) => {
   const header = request.header("authorization");

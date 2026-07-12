@@ -1,7 +1,7 @@
 import type { CorsOptions } from "cors";
 import type { Options as RateLimitOptions } from "express-rate-limit";
 
-import { env } from "@/config/environment.js";
+import { env } from "#src/config/environment.js";
 
 export const corsOptions: CorsOptions = {
   credentials: true,

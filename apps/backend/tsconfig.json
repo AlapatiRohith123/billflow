@@ -1,15 +1,13 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
     "lib": ["ES2022"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "paths": {
-      "@/*": ["src/*"]
+      "#src/*": ["./src/*"]
     },
     "types": ["node"]
   },
-  "include": ["src", "prisma"]
+  "include": ["src", "prisma", "vitest.config.ts"]
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { BaseRepository } from "@/repositories/base.repository.js";
-import type { RepositoryDelegate } from "@/repositories/types/repository.types.js";
+import { BaseRepository } from "#src/repositories/base.repository.js";
+import type { RepositoryDelegate } from "#src/repositories/types/repository.types.js";
 
 type TestEntity = {
   deletedAt: Date | null;
@@ -21,10 +21,13 @@ type TestOrderBy = {
   name?: "asc" | "desc";
 };
 
-class InMemoryDelegate
-  implements
-    RepositoryDelegate<TestEntity, TestCreateInput, TestUpdateInput, TestWhereInput, TestOrderBy>
-{
+class InMemoryDelegate implements RepositoryDelegate<
+  TestEntity,
+  TestCreateInput,
+  TestUpdateInput,
+  TestWhereInput,
+  TestOrderBy
+> {
   private records = new Map<string, TestEntity>();
 
   public count(args?: { where?: TestWhereInput }) {

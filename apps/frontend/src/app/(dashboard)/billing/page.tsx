@@ -1,3 +1,5 @@
+"use client";
+
 import { PageHeader } from "@/components/ui/page-header";
 import { ResourceList } from "@/features/crud/resource-list";
 import { api } from "@/services/api";

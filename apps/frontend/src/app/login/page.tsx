@@ -12,7 +12,10 @@ export default function LoginPage() {
           <LoginForm />
         </div>
         <p className="mt-4 text-sm text-slate-500">
-          New here? <Link className="font-medium text-blue-600" href="/register">Create an organization</Link>
+          New here?{" "}
+          <Link className="font-medium text-blue-600" href={"/register"}>
+            Create an organization
+          </Link>
         </p>
       </section>
     </main>

@@ -3,7 +3,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["**/dist/**", "**/.next/**", "**/node_modules/**"],
+    ignores: ["**/dist/**", "**/.next/**", "**/node_modules/**", "**/vitest.config.ts"],
   },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,

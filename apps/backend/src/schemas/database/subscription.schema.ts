@@ -1,9 +1,15 @@
 import { z } from "zod";
 
-import { uuidSchema } from "@/schemas/database/common.schema.js";
+import { uuidSchema } from "#src/schemas/database/common.schema.js";
 
 export const billingCycleSchema = z.enum(["MONTHLY", "YEARLY"]);
-export const subscriptionStatusSchema = z.enum(["TRIALING", "ACTIVE", "PAST_DUE", "CANCELLED", "EXPIRED"]);
+export const subscriptionStatusSchema = z.enum([
+  "TRIALING",
+  "ACTIVE",
+  "PAST_DUE",
+  "CANCELLED",
+  "EXPIRED",
+]);
 
 export const createSubscriptionSchema = z.object({
   billingCycle: billingCycleSchema,
